@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analyseur Légal E-commerce — Cours N. Duburch</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+        </svg>
+        <span>Analyseur Légal E-commerce</span>
+      </div>
+      <div class="header-meta">
+        <span class="badge-ref">Droit de l'internet · N. Duburch</span>
+        <span class="badge-ref">5 modules · LCEN · C. conso. · C. civil</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Barre modules -->
+    <div class="module-bar" id="moduleBar">
+      <div class="module-item done" data-module="1">
+        <div class="module-num">1</div>
+        <div class="module-info">
+          <div class="module-name">Info. précontractuelle</div>
+          <div class="module-law">L111-1, L221-5 C. conso.</div>
+        </div>
+        <span class="module-tag soon">Bientôt</span>
+      </div>
+      <div class="module-sep">→</div>
+      <div class="module-item" data-module="2">
+        <div class="module-num">2</div>
+        <div class="module-info">
+          <div class="module-name">Parcours de commande</div>
+          <div class="module-law">Art. 1127-2 C. civil</div>
+        </div>
+        <span class="module-tag soon">Bientôt</span>
+      </div>
+      <div class="module-sep">→</div>
+      <div class="module-item" data-module="3">
+        <div class="module-num">3</div>
+        <div class="module-info">
+          <div class="module-name">Droit de rétractation</div>
+          <div class="module-law">L221-18 / L221-28 C. conso.</div>
+        </div>
+        <span class="module-tag soon">Bientôt</span>
+      </div>
+      <div class="module-sep">→</div>
+      <div class="module-item" data-module="4">
+        <div class="module-num">4</div>
+        <div class="module-info">
+          <div class="module-name">Opérateurs de plateforme</div>
+          <div class="module-law">L111-7 C. conso.</div>
+        </div>
+        <span class="module-tag soon">Bientôt</span>
+      </div>
+      <div class="module-sep">→</div>
+      <div class="module-item active" data-module="5">
+        <div class="module-num active">5</div>
+        <div class="module-info">
+          <div class="module-name">Mentions légales</div>
+          <div class="module-law">LCEN 2004 · Art. 6-III</div>
+        </div>
+        <span class="module-tag active">Disponible</span>
+      </div>
+    </div>
+
+    <!-- Zone saisie -->
+    <section class="input-section" id="inputSection">
+
+      <div class="section-intro">
+        <div class="intro-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M9 12l2 2 4-4"/><path d="M21 12c0 4.97-4.03 9-9 9S3 16.97 3 12 7.03 3 12 3s9 4.03 9 9z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="intro-title">Module 5 — Mentions légales</div>
+          <div class="intro-sub">
+            Vérification de conformité à la LCEN du 21 juin 2004, Art. 6-III. Ce module est le dernier point de l'analyse complète d'un site e-commerce.
+          </div>
+        </div>
+      </div>
+
+      <!-- Drag & drop + URL -->
+      <div class="drop-zone" id="dropZone">
+        <div class="drop-icon">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+        </div>
+        <p class="drop-title">Glissez-déposez l'URL du site à analyser</p>
+        <p class="drop-sub">ou collez-la dans le champ ci-dessous</p>
+      </div>
+
+      <div class="url-form">
+        <input type="url" id="urlInput" placeholder="https://www.exemple.fr" autocomplete="off" spellcheck="false" />
+        <button class="btn-primary" id="analyzeBtn" onclick="app.start()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          </svg>
+          Analyser
+        </button>
+      </div>
+
+      <!-- Type de site -->
+      <div class="config-row">
+        <span class="config-label">Type de site :</span>
+        <div class="pills" id="typePills">
+          <button class="pill active" data-type="btoc"        onclick="app.setType(this)">BtoC</button>
+          <button class="pill"        data-type="btob"        onclick="app.setType(this)">BtoB</button>
+          <button class="pill"        data-type="pap"         onclick="app.setType(this)">PAP / C2C</button>
+          <button class="pill"        data-type="marketplace" onclick="app.setType(this)">Marketplace</button>
+          <button class="pill"        data-type="vitrine"     onclick="app.setType(this)">Vitrine</button>
+        </div>
+      </div>
+
+      <!-- Profil éditeur -->
+      <div class="config-row">
+        <span class="config-label">Profil de l'éditeur :</span>
+        <div class="pills" id="editorPills">
+          <button class="pill active" data-editor="pro_morale"   onclick="app.setEditor(this)">Personne morale (société)</button>
+          <button class="pill"        data-editor="pro_physique" onclick="app.setEditor(this)">Professionnel physique</button>
+          <button class="pill"        data-editor="non_pro"      onclick="app.setEditor(this)">Non professionnel</button>
+        </div>
+      </div>
+
+      <!-- Clé API -->
+      <div class="api-row">
+        <label for="apiKey">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          Clé API Anthropic
+        </label>
+        <input type="password" id="apiKey" placeholder="sk-ant-..." autocomplete="off" />
+        <span class="api-hint">Utilisée uniquement pour contacter api.anthropic.com · jamais stockée</span>
+      </div>
+    </section>
+
+    <!-- Progression -->
+    <div class="progress-wrap" id="progressWrap" style="display:none">
+      <div class="progress-header">
+        <div class="module-badge">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+          Module 5 · Mentions légales
+        </div>
+        <span id="statusMsg">Initialisation…</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-inner" id="progressInner"></div>
+      </div>
+    </div>
+
+    <!-- Résultats -->
+    <section id="results" style="display:none"></section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>Outil pédagogique · Cours Droit de l'internet, N. Duburch</span>
+      <span class="footer-sep">·</span>
+      <span>LCEN du 21 juin 2004 · Code de la consommation · Code civil</span>
+    </div>
+    <div class="footer-disclaimer">
+      Ne se substitue pas à un conseil juridique professionnel.
+    </div>
+  </footer>
+
+  <script src="js/criteria.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
